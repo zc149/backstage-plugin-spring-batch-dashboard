@@ -1,0 +1,26 @@
+{
+  "name": "backstage-plugin-spring-batch-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backstage plugin for monitoring Spring Batch jobs with execution tracking and failure analysis",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zc149/backstage-plugin-spring-batch-dashboard.git"
+  },
+  "author": "jikwan",
+  "license": "Apache-2.0",
+  "workspaces": {
+    "packages": [
+      "plugins/*"
+    ]
+  },
+  "scripts": {
+    "build": "yarn workspaces foreach -pt run build",
+    "lint": "yarn workspaces foreach -pt run lint",
+    "test": "yarn workspaces foreach -pt run test",
+    "clean": "yarn workspaces foreach -pt run clean"
+  },
+  "devDependencies": {
+    "@backstage/cli": "^0.29.3"
+  }
+}

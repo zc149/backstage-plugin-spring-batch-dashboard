@@ -1,0 +1,92 @@
+# Example App Configuration for Spring Batch Dashboard Plugin
+
+# ============================================================================
+# Backend Database Configuration
+# ============================================================================
+
+backend:
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      database: backstage
+
+# ============================================================================
+# Spring Batch Plugin Configuration
+# ============================================================================
+
+springBatch:
+  # Default environment (optional, defaults to first environment if not set)
+  defaultEnvironment: dev
+
+  # Multi-environment database configurations
+  databases:
+    # Development environment (local Docker or remote DB)
+    dev:
+      client: pg
+      connection:
+        host: ${DEV_SPRING_BATCH_DB_HOST}
+        port: 5432
+        user: ${DEV_SPRING_BATCH_DB_USER}
+        password: ${DEV_SPRING_BATCH_DB_PASSWORD}
+        database: spring_batch
+      pool:
+        min: 2
+        max: 10
+      acquireConnectionTimeout: 60000
+
+    # QA environment
+    qa:
+      client: pg
+      connection:
+        host: ${QA_SPRING_BATCH_DB_HOST}
+        port: 5432
+        user: ${QA_SPRING_BATCH_DB_USER}
+        password: ${QA_SPRING_BATCH_DB_PASSWORD}
+        database: spring_batch
+      pool:
+        min: 2
+        max: 10
+
+    # Production environment
+    production:
+      client: pg
+      connection:
+        host: ${PRD_SPRING_BATCH_DB_HOST}
+        port: 5432
+        user: ${PRD_SPRING_BATCH_DB_USER}
+        password: ${PRD_SPRING_BATCH_DB_PASSWORD}
+        database: spring_batch
+      pool:
+        min: 5
+        max: 20
+
+# ============================================================================
+# Example Environment Variables
+# ============================================================================
+
+# Create a .env file in your Backstage root with these variables:
+#
+# # Backstage Database
+# POSTGRES_HOST=localhost
+# POSTGRES_PORT=5432
+# POSTGRES_USER=postgres
+# POSTGRES_PASSWORD=postgres
+#
+# # Dev Spring Batch Database
+# DEV_SPRING_BATCH_DB_HOST=localhost
+# DEV_SPRING_BATCH_DB_USER=postgres
+# DEV_SPRING_BATCH_DB_PASSWORD=postgres
+#
+# # QA Spring Batch Database
+# QA_SPRING_BATCH_DB_HOST=qa-db.example.com
+# QA_SPRING_BATCH_DB_USER=spring_batch_user
+# QA_SPRING_BATCH_DB_PASSWORD=secure_password
+#
+# # Production Spring Batch Database
+# PRD_SPRING_BATCH_DB_HOST=prd-db.example.com
+# PRD_SPRING_BATCH_DB_USER=spring_batch_user
+# PRD_SPRING_BATCH_DB_PASSWORD=secure_password
