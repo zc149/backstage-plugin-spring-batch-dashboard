@@ -1,3 +1,4 @@
+import React from 'react';
 import { Chip, Typography } from '@mui/material';
 
 interface BootVersionChipProps {
